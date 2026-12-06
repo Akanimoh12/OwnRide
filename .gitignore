@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+cache/
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vercel
+runs/31337-e2e.json
