@@ -6,5 +6,13 @@
     "ownRide": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
     "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
     "tokenNote": "MockTUSD8 (local)"
+  },
+  "44005": {
+    "chainId": 44005,
+    "deployBlock": 5180601,
+    "identityRegistry": "0x0000000000000000000000000000000000000000",
+    "ownRide": "0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86",
+    "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "tokenNote": "tUSD8 (official)"
   }
 }
