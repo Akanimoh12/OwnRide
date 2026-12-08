@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Live app** | [Open OwnRide](LIVE_APP_URL) <!-- replace LIVE_APP_URL with the Vercel production URL after `vercel --prod` --> |
-| **Demo video** | [docs/OwnRide-Demo.mp4](docs/OwnRide-Demo.mp4) (3 min) |
+| **Live app** | [ownride.vercel.app](https://ownride.vercel.app) |
+| **Demo video** | [Watch on YouTube](https://youtu.be/WigratjEqDQ) (3 min) · also in [docs/OwnRide-Demo.mp4](docs/OwnRide-Demo.mp4) |
 | **Pitch deck** | [docs/OwnRide-Pitch-Deck.pptx](docs/OwnRide-Pitch-Deck.pptx) |
 | **Contract** | `OwnRide` at [`0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86`](https://explorer-test.qday.info/address/0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86) on Aevum testnet (chain 44005): see [Deployment](#deployment-on-aevum-testnet) |
 | **Track** | Aevum Builder Challenge #1 · Digital Ownership, with Native AI Assistants |
