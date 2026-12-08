@@ -7,7 +7,7 @@
 | **Live app** | [Open OwnRide](LIVE_APP_URL) <!-- replace LIVE_APP_URL with the Vercel production URL after `vercel --prod` --> |
 | **Demo video** | [docs/OwnRide-Demo.mp4](docs/OwnRide-Demo.mp4) (3 min) |
 | **Pitch deck** | [docs/OwnRide-Pitch-Deck.pptx](docs/OwnRide-Pitch-Deck.pptx) |
-| **Contract** | `OwnRide` on Aevum testnet (chain 44005): see [Deployment](#deployment-on-aevum-testnet) |
+| **Contract** | `OwnRide` at [`0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86`](https://explorer-test.qday.info/address/0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86) on Aevum testnet (chain 44005): see [Deployment](#deployment-on-aevum-testnet) |
 | **Track** | Aevum Builder Challenge #1 · Digital Ownership, with Native AI Assistants |
 
 ---
@@ -138,10 +138,27 @@ make dev                     # http://localhost:3000
 
 | Item | Address / value |
 | --- | --- |
-| OwnRide | `see deployments/44005.json` <!-- OWNRIDE_ADDRESS --> |
-| tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` |
-| Deploy commit | <!-- COMMIT_SHA --> `see git log` |
-| E2E transactions | [runs/44005-e2e.json](runs/44005-e2e.json) |
+| OwnRide | [`0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86`](https://explorer-test.qday.info/address/0xD14Ae4Ac26085bef0316855DAB3433c38EA08a86) |
+| tUSD8 | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
+| Deploy transaction | [`0xa3582d92…aa4cac`](https://explorer-test.qday.info/tx/0xa3582d928e6e14018d5fb586f7a6bf89dddcc5a228f2a6f6668fc6d250aa4cac) (block 5180601) |
+| Deploy commit | [`97387e4`](https://github.com/Akanimoh12/OwnRide/tree/97387e47456deacdaa4223282fb439a9fc857973) (source deployed, `97387e47456deacdaa4223282fb439a9fc857973`) |
+| E2E transactions | [runs/44005-e2e.json](runs/44005-e2e.json), agreement #1, listed below |
+
+**Recorded end-to-end run on Aevum** (`make e2e`):
+
+| # | Step | Result |
+| --- | --- | --- |
+| 1 | Owner lists a keke and mints the title | [`0xaac8…bffb`](https://explorer-test.qday.info/tx/0xaac8288f34e64766a1a16eb9a48a5999520abba763a9668cddbb08654b79bffb) |
+| 2 | Driver pays the deposit, gasless (EIP-3009 via relayer) | [`0x07cc…9ad2`](https://explorer-test.qday.info/tx/0x07ccaf9ab4ea89c002874be8438a5e92c93682b709ea52d14dd20ca959c69ad2) |
+| 3 | Driver loads fares into the vehicle wallet, gasless | [`0x61a9…509b`](https://explorer-test.qday.info/tx/0x61a9b5a09e10e0ee547f3744c23b1d5fa926fe1df3cc0df59c11b3693054509b) |
+| 4 | Stolen tracker key tries to withdraw fares | reverted `NotDriver` |
+| 5 | Stolen tracker key tries to swap in a new tracker | reverted `NotOwner` |
+| 6 | Tracker tries to pay twice in the deposit period | reverted `AlreadyPaidThisPeriod` |
+| 7 | Tracker pays the instalment from fares (signed, relayed, no gas) | [`0xe794…d9f8`](https://explorer-test.qday.info/tx/0xe794b5c4ea7ed0c60a249c792c558f633bb8169b9ef05e3b183ef94d3409d9f8) |
+| 8 | Assistant grants one extension within the owner's limit | [`0xae86…0c9b`](https://explorer-test.qday.info/tx/0xae86f0c71eefd7407342d81a0c9120eccd7d1b92aba68bbced4c1f243a080c9b) |
+| 9 | Assistant tries a second extension | reverted `ExtensionLimit` |
+| 10 | Driver pays the rest, gasless | [`0x32bb…1941`](https://explorer-test.qday.info/tx/0x32bba02c9d90d05406e9ac8b35ce9a8de628cddeaf8e8abad1c36564957f1941) |
+| 11 | Title NFT #1 transferred to the driver | `0x2A9756AcF6619f3276a7e2Edf8E6E7bBAeAE91e1` |
 
 The Aevum explorer cannot verify contracts yet, so the address, source commit and transaction hashes above are the verification record.
 
